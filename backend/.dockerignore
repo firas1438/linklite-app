@@ -1,0 +1,18 @@
+# Exclude local environment files and credentials from the build context.
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+**/*.env
+
+# Exclude local Python environments and generated files.
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.sqlite3
+.git/

@@ -1,0 +1,14 @@
+# Exclude local environment files from the build context.
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+**/*.env
+
+# Exclude local dependencies and generated build output.
+node_modules/
+dist/
+build/
+.git/
+*.log
