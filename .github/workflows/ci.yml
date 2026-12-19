@@ -1,4 +1,3 @@
-
 name: CI
 
 on:
@@ -103,3 +102,43 @@ jobs:
             docker tag "$IMAGE:$IMAGE_TAG" "$IMAGE:latest"
             docker push "$IMAGE:latest"
           done
+
+      - name: Checkout GitOps repository
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v6
+        with:
+          repository: firas1438/linklite-gitops
+          ref: main
+          token: ${{ secrets.GITOPS_TOKEN }}
+          path: linklite-gitops
+
+      - name: Update GitOps image tags
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: linklite-gitops
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          sed -i "s|image: firasbenal1/linklite-frontend:.*|image: firasbenal1/linklite-frontend:${IMAGE_TAG}|" \
+            apps/linklite/frontend/deployment.yaml
+
+          sed -i "s|image: firasbenal1/linklite-backend:.*|image: firasbenal1/linklite-backend:${IMAGE_TAG}|" \
+            apps/linklite/backend/deployment.yaml
+
+          git diff --check
+
+          if git diff --quiet; then
+            echo "No GitOps changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add apps/linklite/frontend/deployment.yaml \
+                  apps/linklite/backend/deployment.yaml
+
+          git commit -m "chore: update LinkLite images to ${IMAGE_TAG}"
+
+          git push origin HEAD:main
