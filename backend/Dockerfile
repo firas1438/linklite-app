@@ -1,5 +1,10 @@
 FROM python:3.11-slim
 
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir --upgrade "setuptools>=82.0.0"
+
 WORKDIR /app
 
 COPY requirements.txt .

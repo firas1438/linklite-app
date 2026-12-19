@@ -1,7 +1,7 @@
 import os
 import httpx
 from datetime import datetime, timedelta
-from jose import jwt
+import jwt
 from fastapi import HTTPException, status
 
 SECRET_KEY = os.getenv("JWT_SECRET", "default_jwt_secret_fallback_key_for_development")

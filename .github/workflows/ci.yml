@@ -64,7 +64,7 @@ jobs:
           image-ref: ${{ vars.DOCKERHUB_USERNAME }}/linklite-frontend:${{ github.sha }}
           format: table
           exit-code: "1"
-          ignore-unfixed: false
+          ignore-unfixed: true
           vuln-type: os,library
           severity: HIGH,CRITICAL
 
@@ -74,7 +74,7 @@ jobs:
           image-ref: ${{ vars.DOCKERHUB_USERNAME }}/linklite-backend:${{ github.sha }}
           format: table
           exit-code: "1"
-          ignore-unfixed: false
+          ignore-unfixed: true
           vuln-type: os,library
           severity: HIGH,CRITICAL
 

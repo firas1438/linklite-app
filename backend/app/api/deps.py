@@ -1,6 +1,6 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from jose import jwt, JWTError
+import jwt
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
@@ -29,7 +29,7 @@ async def get_current_user(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid credential signature"
             )
-    except JWTError:
+    except jwt.InvalidTokenError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token signature could not be verified"
@@ -59,5 +59,5 @@ async def get_optional_user(
             return None
         result = await db.execute(select(User).where(User.email == email))
         return result.scalar_one_or_none()
-    except JWTError:
+    except jwt.InvalidTokenError:
         return None
