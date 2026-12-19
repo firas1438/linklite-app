@@ -242,7 +242,8 @@ export default function MyLinks({ user, onLogin }) {
       const initGoogleMyLinks = () => {
         if (window.google) {
           window.google.accounts.id.initialize({
-            client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
+            client_id:
+              window.__ENV__?.VITE_GOOGLE_CLIENT_ID || import.meta.env.VITE_GOOGLE_CLIENT_ID,
             callback: handleCredentialResponse,
           });
           const btnEl = document.getElementById("google-signin-btn-mylinks");
@@ -356,7 +357,7 @@ export default function MyLinks({ user, onLogin }) {
   };
 
   const apiBaseUrl =
-    import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+    window.__ENV__?.VITE_API_BASE_URL || import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
   const fetchLinks = async () => {
     try {

@@ -6,7 +6,8 @@ export default function ResultCard({ result }) {
   if (!result) return null;
 
   const [qrCodeUrl, setQrCodeUrl] = useState("");
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+  const apiBaseUrl =
+    window.__ENV__?.VITE_API_BASE_URL || import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
   const shortUrl = `${apiBaseUrl}/${result.short_code}`;
   const created = new Date(result.created_at).toLocaleString();
 

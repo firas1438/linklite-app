@@ -10,7 +10,8 @@ export default function ShortenForm({ setResult, user }) {
   const [loading, setLoading] = useState(false);
   const { addToast } = useToast();
 
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+  const apiBaseUrl =
+    window.__ENV__?.VITE_API_BASE_URL || import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
   const displayDomain = apiBaseUrl.replace(/^https?:\/\//, "") + "/";
 
   const handleSubmit = async (e) => {
