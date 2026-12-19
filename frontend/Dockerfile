@@ -10,6 +10,8 @@ RUN npm run build
 
 FROM nginx:alpine
 
+RUN apk upgrade --no-cache
+
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY nginx/40-env-config.sh /docker-entrypoint.d/40-env-config.sh
 RUN sed -i 's/\r$//' /docker-entrypoint.d/40-env-config.sh \
